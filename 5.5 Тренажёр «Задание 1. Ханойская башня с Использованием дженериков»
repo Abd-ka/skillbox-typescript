@@ -1,0 +1,75 @@
+interface IStack<T> {
+  push(item: T): void;
+  pop(): T | undefined;
+  peek(): T | undefined;
+  size(): number;
+}
+
+class Stack<T> implements IStack<T> {
+  private items: T[] = [];
+
+  push(item: T): void {
+    this.items.push(item);
+  }
+
+  pop(): T | undefined {
+    return this.items.pop();
+  }
+
+  peek(): T | undefined {
+    return this.items[this.items.length - 1];
+  }
+
+  size(): number {
+    return this.items.length;
+  }
+}
+
+type TTower<T> = {
+  name: string;
+  stack: Stack<T>;
+};
+
+class HanoiTower<T = number> {
+  private first: TTower<T>;
+  private second: TTower<T>;
+  private third: TTower<T>;
+
+  constructor(
+    first: string = 'First',
+    second: string = 'Second',
+    third: string = 'Third'
+  ) {
+    this.first = { name: first, stack: new Stack<T>() };
+    this.second = { name: second, stack: new Stack<T>() };
+    this.third = { name: third, stack: new Stack<T>() };
+  }
+
+  addDisks(disks: T[]): void {
+    for (const disk of disks) {
+      this.first.stack.push(disk);
+    }
+  }
+
+  solve(): void {
+    this.move(this.first.stack.size(), this.first, this.second, this.third);
+  }
+
+  private move(
+    count: number,
+    from: TTower<T>,
+    to: TTower<T>,
+    spare: TTower<T>
+  ): void {
+    if (count === 0) return;
+
+    this.move(count - 1, from, spare, to);
+
+    const disk = from.stack.pop();
+    if (disk === undefined) return;
+    to.stack.push(disk);
+    console.log(`Переместить диск ${disk} с ${from.name} на ${to.name}`);
+
+    this.move(count - 1, spare, to, from);
+  }
+}
