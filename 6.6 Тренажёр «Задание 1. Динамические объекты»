@@ -1,0 +1,17 @@
+interface Car {
+  model: string;
+  price: number;
+  dynamic_1: Record<string, string>;
+  dynamic_2: { [index: string]: number };
+  tuple: [string, number, string];
+}
+
+const carExample: Car = {
+  model: "Toyota",
+  price: 20000,
+  dynamic_1: { key_1: "a", key_2: "b", key_3: "c" },
+  dynamic_2: { key_1: 1, key_2: 2, key_3: 3 },
+  tuple: ["a", 1, "b"],
+};
+
+type CarKeys = keyof typeof carExample;
